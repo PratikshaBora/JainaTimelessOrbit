@@ -1,0 +1,346 @@
+/* --- VIBRANT THEME VARIABLES --- */
+$aara-colors: (
+  "first": #8d6e63,  // Brown
+  "second": #4caf50, // Green
+  "third": #2196f3,  // Blue
+  "fourth": #f06292, // Pink
+  "fifth": #9c27b0,  // Purple
+  "sixth": #546e7a   // Mud Green
+);
+
+/* --- CORE LAYOUT --- */
+.table-surface {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle, #fffdf2 0%, #ffecb3 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: background 1s ease;
+}
+
+/* --- SLIM STATUS HEADER --- */
+.top-status-header {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 5px 25px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid #d7ccc8;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  z-index: 3000;
+  transition: all 0.5s ease;
+
+  .status-group { display: flex; flex-direction: column; align-items: center; }
+  .status-label { font-size: 0.55rem; font-weight: 800; color: #795548; text-transform: uppercase; }
+  .status-value { font-size: 0.9rem; font-weight: 700; color: #2e1f1a; }
+  .v-divider { width: 1px; height: 25px; background: #e0e0e0; }
+  .highlight { color: #e65100; }
+}
+
+/* --- THE TIMER --- */
+.status-timer {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  .timer-number { color: #fff; font-weight: 900; font-size: 1rem; }
+  &.low-time { background: #d32f2f !important; animation: shake 0.5s infinite; }
+}
+
+/* --- DYNAMIC AARA THEMING --- */
+@each $name, $color in $aara-colors {
+  .aara-theme-#{$name} {
+    .top-status-header { border-color: $color; }
+    .status-timer { background: $color; }
+    .aara-text { color: $color !important; font-weight: 900; }
+    .playable-glow {
+      border: 3px solid $color !important;
+      box-shadow: 0 0 15px rgba($color, 0.6);
+      &::after { border: 1px solid lighten($color, 30%); animation: pulse 2s infinite; }
+    }
+    .turn-indicator-arrow { color: $color; text-shadow: 0 0 10px $color; }
+    .active-glow { border-color: $color !important; box-shadow: 0 0 20px rgba($color, 0.3); }
+  }
+}
+.drawing-card-anim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5000;
+  pointer-events: none; /* Prevents users from clicking the moving card */
+  animation: drawToHand 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+
+  .center-card {
+    margin: 0; /* Match the exact size of your pile cards */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+  }
+}
+
+@keyframes drawToHand {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    /* Moves to player's hand at bottom */
+    transform: translate(0, 40vh) scale(1.1) rotate(-5deg);
+    opacity: 0;
+  }
+}
+/* --- PLAYING ANIMATION (Incoming to Discard) --- */
+.played-anim {
+  animation: playFromHand 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes playFromHand {
+  0% {
+    transform: translateY(40vh) scale(1.2) rotate(15deg);
+    opacity: 0;
+    filter: brightness(2);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+/* --- VIBRANT TWEAK: GLOWING DISCARD --- */
+.pile-box .center-card.played-anim {
+  /* Added a flash effect when a card hits the discard pile */
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 50px var(--aara-color);
+}
+::ng-deep .vibrant-toast {
+  --background: rgba(255, 255, 255, 0.95);
+  --color: #2e1f1a;
+  --button-color: #e65100;
+  font-weight: 700;
+  border-top: 3px solid #ffca28; /* Gold accent */
+  backdrop-filter: blur(5px);
+}
+/* --- PLAYER SLOTS --- */
+.player-slot { position: absolute; z-index: 10; }
+.top-position { top: 65px; left: 50%; transform: translateX(-50%); }
+.left { left: 20px; top: 50%; transform: translateY(-50%); }
+.right { right: 20px; top: 50%; transform: translateY(-50%); }
+.bottom { bottom: 20px; left: 50%; transform: translateX(-50%); width: 80%; }
+
+.opponent-container {
+  padding: 10px; background: rgba(255, 255, 255, 0.6);
+  border: 2px solid transparent; border-radius: 15px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.player-name-tag { background: #795548; color: white; padding: 2px 10px; border-radius: 10px; font-size: 0.7rem; margin-bottom: 5px; }
+/* --- OPPONENT CARD STYLING --- */
+.card {
+  width: 60px;   /* Smaller than player cards */
+  height: 85px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background-size: cover;
+  background-position: center;
+
+  &.back {
+    /* Ensure this path matches your assets folder exactly */
+    background-image: url('../../assets/cards/back.png');
+    background-color: #795548; /* Fallback color */
+  }
+}
+/* --- STACKING LOGIC --- */
+.horizontal-stack {
+  display: flex;
+  justify-content: center;
+  .side-card {
+    margin-left: -40px; /* Overlap cards horizontally */
+    &:first-child { margin-left: 0; }
+  }
+}
+.vertical-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  .side-card {
+    margin-top: -65px; /* Overlap cards vertically */
+    &:first-child { margin-top: 0; }
+  }
+}
+/* --- CARD DEALING & HAND --- */
+.hand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .my-playable-card {
+    width: 100px;
+    height: 145px;
+    margin-left: -40px;
+    border-radius: 8px;
+    /* Smooth transition for existing cards when they shift left/right */
+    transition: all 0.4s ease-out;
+
+    img { width: 100%; height: 100%; border-radius: 8px; }
+    &:first-child { margin-left: 0; }
+    &:hover { transform: translateY(-30px) scale(1.1); z-index: 100; }
+  }
+
+  /* Only animate the card that was just added to the end of the hand */
+  .my-playable-card:last-child {
+    animation: dealFromDeck 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) backwards;
+  }
+}
+
+@keyframes dealFromDeck {
+  0% {
+    opacity: 0;
+    /* Changed from -50vw (left) to 0 (center) and -60vh (top) */
+    transform: translate(0, -60vh) scale(0.2) rotate(15deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+/* Optional: Subtle glow for playable cards */
+.playable-glow {
+  box-shadow: 0 0 15px 5px rgba(255, 193, 7, 0.6);
+  border: 1px solid #ffc107;
+}
+
+/* --- BASE INDICATOR & GLOW --- */
+.turn-indicator-arrow {
+  position: absolute;
+  font-size: 3rem; /* Larger size */
+  color: #ffc107;
+  z-index: 100;
+
+  /* Glowing Text Effect */
+  text-shadow: 0 0 10px rgba(255, 193, 7, 0.8),
+               0 0 20px rgba(255, 193, 7, 0.5);
+  filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.4));
+}
+
+/* TOP OPPONENT: Pointing Right (▶) */
+.arrow-top {
+  left: -50px; /* Positioned to the left of the container */
+  top: 50%;
+  transform: translateY(-50%);
+  animation: bounce-right 1.2s infinite;
+}
+
+/* LEFT & RIGHT OPPONENTS: Pointing Down (▼) */
+.arrow-side {
+  top: -60px; /* Positioned above the cards */
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce-down 1.2s infinite;
+}
+
+/* --- ANIMATIONS --- */
+
+/* Horizontal Bounce for Top Player */
+@keyframes bounce-right {
+  0%, 100% {
+    transform: translateY(-50%) translateX(0);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translateY(-50%) translateX(15px);
+    filter: brightness(1.5) drop-shadow(0 0 15px #ffc107);
+  }
+}
+
+/* Vertical Bounce for Left/Right Players */
+@keyframes bounce-down {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translateX(-50%) translateY(15px);
+    filter: brightness(1.5) drop-shadow(0 0 15px #ffc107);
+  }
+}
+
+/* Active Glow for the Box */
+.active-glow {
+  border: 2px solid #ffc107 !important;
+  box-shadow: 0 0 20px rgba(255, 193, 7, 0.4),
+              inset 0 0 10px rgba(255, 193, 7, 0.2);
+  transition: all 0.3s ease-in-out;
+}
+/* --- CENTER PILES --- */
+.center-area { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); }
+.piles-wrapper { display: flex; gap: 20px; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 20px; }
+.center-card { width: 90px; height: 130px; border-radius: 8px; border: 2px solid white; }
+.pile-label { display: block; text-align: center; font-size: 0.7rem; font-weight: 800; color: #5d4037; margin-top: 5px; }
+
+/* --- BUTTONS --- */
+.action-wrapper { position: absolute; right: 20px; bottom: 20px; }
+.jj-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.jj-circle-button {
+  /* Ionic specific variables to force a circle */
+  --border-radius: 50%;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --background: transparent;
+  --box-shadow: none;
+
+  width: 80px;
+  height: 80px;
+  margin-bottom: 8px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: contain;
+    border: 2px solid #ffc107; /* Matches your 'warning' theme */
+    display: block;
+  }
+}
+
+.jj-text {
+  font-weight: 600;
+  color: #444;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* The Pulse Animation */
+.vibrant-pulse {
+  animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 15px rgba(255, 193, 7, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+  }
+}
+
+

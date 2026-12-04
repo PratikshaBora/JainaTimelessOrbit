@@ -1,0 +1,115 @@
+:host {
+  --divine-gold: #B8860B;
+  --vivid-saffron: #FF8C00;
+  --deep-maroon: #800000;
+  --bright-gold: #FFD700;
+}
+
+.divine-background { --background: radial-gradient(circle at center, #ffffff 0%, #FFF9E6 100%); }
+
+.main-wrapper { padding: 15px; display: flex; flex-direction: column; gap: 20px; }
+
+/* ☀️ Header Style */
+.main-header {
+  display: flex; justify-content: center; align-items: center; gap: 15px;
+  .game-title { font-size: 2.6rem; font-weight: 900; color: var(--deep-maroon); letter-spacing: 2px; }
+  .sun-icon { font-size: 3.2rem; color: var(--vivid-saffron); }
+}
+
+/* 🧩 Dashboard Row */
+.dashboard-row { display: flex; gap: 12px; height: 140px; }
+.dash-column { flex: 1; display: flex; }
+.dash-card {
+  width: 100%; background: #fff; border: 3px solid var(--bright-gold);
+  border-radius: 18px; padding: 10px; text-align: center;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  .label { font-size: 0.85rem; font-weight: 800; color: var(--divine-gold); }
+  .val-name { font-size: 1.7rem; color: var(--deep-maroon); font-weight: 900; }
+  .val-sub { font-size: 0.9rem; color: var(--vivid-saffron); font-weight: 700; }
+  .divine-spinner { --color: var(--vivid-saffron); width: 30px; height: 30px; }
+}
+
+/* 🌗 Split Container */
+.split-container { display: flex; gap: 20px; align-items: stretch; }
+.sidebar-entrants { flex: 0 0 28%; display: flex; flex-direction: column; gap: 20px; }
+.main-rules { flex: 1; }
+
+.divine-lore-card {
+  background: #fff; border: 3px solid var(--bright-gold);
+  border-radius: 24px; padding: 20px;
+  &.height-fill { height: 100%; }
+}
+
+/* Left Sidebar: Lobby Players */
+.side-title { font-size: 1.4rem; font-weight: 900; color: var(--deep-maroon); text-align: center; margin-bottom: 15px; border-bottom: 2px solid #FFF9E6; }
+.p-row {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  background: #FFFEF7; border: 1px solid #eee; border-radius: 15px; margin-bottom: 10px;
+  .p-icon { font-size: 2.2rem; color: var(--vivid-saffron); }
+  .p-name { font-weight: 800; font-size: 1.2rem; color: var(--deep-maroon); }
+  .p-status { font-size: 0.75rem; color: #2E7D32; font-weight: 900; }
+}
+
+/* Right Side: LARGE Rules */
+.lore-title-large {
+    font-size: 2.2rem; // Massive Title
+    font-weight: 900;
+    color: var(--deep-maroon);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.rules-grid-large {
+  display: flex; flex-direction: column; gap: 20px; margin-bottom: 30px;
+  .rule-item-large {
+    display: flex; align-items: center; gap: 20px;
+    .rule-bullet {
+        background: #FFF9E6; border-radius: 50%; width: 50px; height: 50px;
+        display: flex; align-items: center; justify-content: center;
+        ion-icon { color: var(--vivid-saffron); font-size: 2rem; }
+    }
+    p {
+        margin: 0;
+        font-size: 1.35rem; // Very large text for kids/monks
+        font-weight: 600;
+        color: #333;
+        line-height: 1.4;
+    }
+    strong { color: var(--deep-maroon); font-weight: 900; }
+  }
+}
+
+.action-header-large { font-size: 1.4rem; color: var(--divine-gold); font-weight: 900; text-align: center; margin-bottom: 15px; }
+.action-grid-large {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  .a-pill {
+    padding: 15px 10px; border-radius: 15px;
+    font-size: 1.1rem; // Bigger font for action pills
+    font-weight: 700; text-align: center;
+    &.skip { background: #FFF0F0; color: #D32F2F; border: 1px solid #FFCACA; }
+    &.reverse { background: #F0F7FF; color: #1976D2; border: 1px solid #CADEFF; }
+    &.draw2 { background: #FFF9E6; color: #B8860B; border: 1px solid #FFE6A9; }
+    &.wild { background: #F0FFF0; color: #2E7D32; border: 1px solid #CCFFCC; }
+  }
+}
+
+@media (max-width: 900px) {
+  .split-container { flex-direction: column; }
+  .sidebar-entrants { flex: 1; }
+  .main-header .game-title { font-size: 2rem; }
+}
+
+/* 🏆 Top 5 winners */
+.leaderboard-card {
+  .lb-row {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+    background: #FFFEF7; border: 1px solid #eee; border-radius: 15px; margin-bottom: 10px;
+    &.me { border: 2px solid var(--bright-gold); background: #FFF9E6; }
+  }
+  .lb-rank { flex: 0 0 34px; text-align: center; font-size: 1.5rem; font-weight: 900; color: var(--divine-gold); }
+  .lb-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .lb-name { font-weight: 800; font-size: 1.1rem; color: var(--deep-maroon); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-sub { font-size: 0.75rem; color: #777; font-weight: 600; }
+  .lb-wins { font-weight: 900; font-size: 0.95rem; color: var(--vivid-saffron); white-space: nowrap; }
+  .lb-empty { text-align: center; color: #777; font-weight: 600; margin: 8px 0 0; }
+}

@@ -1,0 +1,103 @@
+<ion-content class="page-background">
+  <!-- Continuous ambient floating bubbles -->
+  <div class="bubble-field" aria-hidden="true">
+    <span class="bubble b1"></span>
+    <span class="bubble b2"></span>
+    <span class="bubble b3"></span>
+    <span class="bubble b4"></span>
+    <span class="bubble b5"></span>
+    <span class="bubble b6"></span>
+    <span class="bubble b7"></span>
+    <span class="bubble b8"></span>
+  </div>
+
+  <div class="winner-wrapper">
+    <!-- Winner Spotlight -->
+    <section class="winner-hero" *ngIf="winner">
+      <div class="crown-icon">👑</div>
+      <h1 class="winner-name">{{ winner.username }}</h1>
+      <div class="winner-meta">
+        <span class="pill rank">Rank #{{ winner.rank }}</span>
+        <span class="pill points">{{ winner.points }} pts</span>
+        <span class="pill bonus">✨ Divine Bonus: +{{ winner.bonus ?? 0 }}</span>
+      </div>
+    </section>
+
+    <!-- Final Standings -->
+    <ion-card class="glass-card standings-card">
+      <ion-card-header>
+        <ion-card-title class="ion-text-center">Final Standings</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-grid class="standings-grid">
+          <ion-row class="header-row">
+            <ion-col size="5">Player</ion-col>
+            <ion-col size="2" class="ion-text-center">Pts</ion-col>
+            <ion-col size="2" class="ion-text-center">Rank</ion-col>
+            <ion-col size="3" class="ion-text-end">Bonus</ion-col>
+          </ion-row>
+
+          <ion-row
+            *ngFor="let s of scores; let i = index"
+            class="score-row"
+            [class.first-place]="i === 0"
+          >
+            <ion-col size="5" class="player-name">
+              <span class="pos-badge">{{ i + 1 }}</span>
+              <span class="name-text">
+                {{ s.username }}<span class="muted-tag" *ngIf="s.left"> (left)</span>
+              </span>
+            </ion-col>
+            <ion-col size="2" class="ion-text-center">{{ s.points }}</ion-col>
+            <ion-col size="2" class="ion-text-center">{{ s.rank }}</ion-col>
+            <ion-col size="3" class="ion-text-end bonus-val">+{{ s.bonus ?? 0 }}</ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Cards in Hand -->
+    <ion-card class="glass-card hands-card">
+      <ion-card-header>
+        <ion-card-title class="ion-text-center">Cards in Hand</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="hands-note">
+          Each player's remaining cards at the end of the game. A player's points are the total of
+          their cards, and the winner's bonus is the total of everyone else's cards.
+        </p>
+
+        <div class="hand-block" *ngFor="let s of scores" [class.me]="isMe(s)">
+          <div class="hand-header">
+            <span class="hand-name">
+              {{ s.username }}<span class="tag" *ngIf="isMe(s)"> (You)</span><span class="muted-tag" *ngIf="s.left"> (left)</span>
+            </span>
+            <span class="hand-points">
+              {{ s.points }} pts<span *ngIf="s.bonus"> · Bonus +{{ s.bonus }}</span>
+            </span>
+          </div>
+
+          <div class="hand-cards" *ngIf="s.cards?.length">
+            <div class="mini-card" *ngFor="let c of s.cards">
+              <img [src]="c.imageURL" alt="card" />
+              <span class="mini-points">{{ c.pointValue }}</span>
+            </div>
+          </div>
+          <div class="hand-sum" *ngIf="s.cards?.length">{{ sumText(s) }}</div>
+
+          <div class="hand-empty" *ngIf="!s.cards?.length">
+            {{ s.left ? 'Left the game' : 'No cards left' }}
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Clean bottom action bar in normal flow (never overlaps content) -->
+    <div class="action-footer">
+      <button type="button" class="btn-secondary" (click)="leaveRoom()">Leave</button>
+      <button type="button" class="btn-danger" (click)="endRoom()">End Game</button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,110 @@
+<ion-content [fullscreen]="true" class="divine-background">
+  <div class="main-wrapper">
+
+    <header class="main-header">
+      <div class="sun-icon"><ion-icon name="sunny"></ion-icon></div>
+      <h1 class="game-title">TIMELESS ORBIT</h1>
+      <div class="sun-icon"><ion-icon name="sunny"></ion-icon></div>
+    </header>
+
+    <div class="dashboard-row">
+      <div class="dash-column">
+        <div class="dash-card">
+          <span class="label">EXPLORER</span>
+          <h2 class="val-name">{{ currentUserName }}</h2>
+          <p class="val-sub">Lobby Active</p>
+        </div>
+      </div>
+
+      <div class="dash-column">
+        <div class="dash-card">
+          <span class="label">SOUL ALIGNMENT</span>
+          <div class="status-container">
+            <ion-spinner name="crescent" class="divine-spinner"></ion-spinner>
+          </div>
+          <p class="val-sub">GATHERING VOYAGERS...</p>
+        </div>
+      </div>
+
+      <div class="dash-column">
+        <div class="dash-card">
+          <span class="label">READY</span>
+          <h2 class="val-name">{{ playersJoin.length }} / 4</h2>
+          <p class="val-sub">MIN 2 TO START</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="split-container">
+
+      <aside class="sidebar-entrants">
+        <section class="divine-lore-card">
+          <h2 class="side-title">🌀 LOBBY</h2>
+          <div class="player-stack">
+            <div class="p-row" *ngFor="let player of playersJoin">
+              <ion-icon name="person-circle" class="p-icon"></ion-icon>
+              <div class="p-text">
+                <span class="p-name">{{ player.username }}</span>
+                <span class="p-status">READY</span>
+              </div>
+            </div>
+            <div class="p-row empty" *ngFor="let i of [1,2,3,4].slice(playersJoin.length)">
+              <ion-icon name="hourglass-outline" class="p-icon"></ion-icon>
+              <span class="p-name">Waiting...</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="divine-lore-card leaderboard-card">
+          <h2 class="side-title">🏆 TOP 5 WINNERS</h2>
+
+          <div class="lb-row" *ngFor="let p of topPlayers"
+               [class.me]="p.username.toLowerCase() === currentUserName.toLowerCase()">
+            <span class="lb-rank">{{ p.rank === 1 ? '🥇' : p.rank === 2 ? '🥈' : p.rank === 3 ? '🥉' : p.rank }}</span>
+            <div class="lb-text">
+              <span class="lb-name">{{ p.username }}</span>
+              <span class="lb-sub">{{ p.games }} games · {{ p.totalBonus }} bonus</span>
+            </div>
+            <span class="lb-wins">{{ p.wins }} {{ p.wins === 1 ? 'win' : 'wins' }}</span>
+          </div>
+
+          <p class="lb-empty" *ngIf="leaderboardLoaded && topPlayers.length === 0">No games played yet.</p>
+          <p class="lb-empty" *ngIf="!leaderboardLoaded && !leaderboardFailed">Loading…</p>
+          <p class="lb-empty" *ngIf="leaderboardFailed && !leaderboardLoaded">Scores are not available right now.</p>
+        </section>
+      </aside>
+
+      <main class="main-rules">
+        <section class="divine-lore-card height-fill">
+          <h2 class="lore-title-large">📜 HOW TO PLAY</h2>
+
+          <div class="rules-grid-large">
+            <div class="rule-item-large">
+              <div class="rule-bullet"><ion-icon name="copy"></ion-icon></div>
+              <p>Every explorer starts with <strong>5 Divine Cards</strong> in their hand.</p>
+            </div>
+            <div class="rule-item-large">
+              <div class="rule-bullet"><ion-icon name="git-compare"></ion-icon></div>
+              <p>Match your card with the <strong>Ara (Epoch)</strong> or <strong>Color</strong> of the center pile.</p>
+            </div>
+            <div class="rule-item-large">
+              <div class="rule-bullet"><ion-icon name="megaphone"></ion-icon></div>
+              <p>When you have only <strong>1 Card left</strong>, shout <strong>"Jai Jinendra"</strong> to win!</p>
+            </div>
+          </div>
+
+          <div class="action-guide-large">
+            <h4 class="action-header-large">✨ DIVINE ACTION CARDS</h4>
+            <div class="action-grid-large">
+              <div class="a-pill skip"><strong>SKIP:</strong> Stops the next player's turn</div>
+              <div class="a-pill reverse"><strong>REVERSE:</strong> Flips the direction of play</div>
+              <div class="a-pill draw2"><strong>DRAW +2:</strong> Next player takes 2 cards</div>
+              <div class="a-pill wild"><strong>WILD:</strong> Change the current Ara Era</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+    </div>
+  </div>
+</ion-content>

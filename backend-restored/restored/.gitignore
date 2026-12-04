@@ -1,0 +1,18 @@
+# Java / Maven / Gradle
+target/
+build/
+.gradle/
+*.jar
+*.war
+*.class
+
+# Eclipse
+.metadata/
+.project
+.classpath
+.settings/
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/

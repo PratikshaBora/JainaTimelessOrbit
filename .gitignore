@@ -1,0 +1,17 @@
+# Java / Maven / Gradle
+backend/target/
+backend/build/
+backend/.gradle/
+*.jar
+*.war
+*.class
+
+# Secrets & Environment files
+.env
+*.properties
+
+# IDEs & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
